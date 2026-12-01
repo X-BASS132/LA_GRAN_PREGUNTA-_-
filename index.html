@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Zuleyka ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para la melodía romántica sin enlaces externos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts para tipografía elegante y romántica -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 50%, #ffb3c1 100%);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animación de corazones flotantes en el fondo */
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            color: rgba(255, 77, 109, 0.4);
+            animation: floatUp linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Animación del sello de cera */
+        @keyframes pulseSeal {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(201, 24, 74, 0.7);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 0 15px rgba(201, 24, 74, 0);
+            }
+        }
+
+        .wax-seal {
+            animation: pulseSeal 2.2s infinite;
+        }
+
+        /* Transiciones suaves entre estados de la carta */
+        .card-transition {
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Efecto de brillo sutil en la portada */
+        .envelope-cover {
+            background: radial-gradient(circle at top right, #fff8f9, #ffe5ec);
+            border: 3px solid #ff8fa3;
+            box-shadow: 0 25px 50px -12px rgba(164, 19, 60, 0.25), inset 0 0 30px rgba(255, 179, 193, 0.4);
+        }
+
+        .letter-paper {
+            background: #fffdfb;
+            background-image: radial-gradient(#ffccd5 0.75px, transparent 0.75px);
+            background-size: 20px 20px;
+            border: 2px solid #ffb3c1;
+            box-shadow: 0 25px 50px -12px rgba(164, 19, 60, 0.3);
+        }
+
+        /* Animación para el botón No cuando desaparece */
+        @keyframes shrinkDisappear {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            40% {
+                transform: scale(1.1) rotate(-8deg);
+            }
+            100% {
+                transform: scale(0) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .disappear-anim {
+            animation: shrinkDisappear 0.45s forwards ease-in;
+            pointer-events: none;
+        }
+
+        /* Animación de celebración */
+        @keyframes popIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            80% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .pop-in {
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor de corazones flotantes -->
+    <div id="hearts-container"></div>
+
+    <!-- Botón flotante para silenciar/activar música (aparece al abrir la carta) -->
+    <button id="music-toggle" onclick="toggleMusic()" class="hidden fixed top-4 right-4 z-50 bg-white/90 backdrop-blur-sm text-rose-600 p-3 rounded-full shadow-lg border border-rose-200 hover:bg-rose-50 transition-all cursor-pointer" title="Activar/Pausar música">
+        <span id="music-icon" class="text-xl">🎵</span>
+    </button>
+
+    <!-- Contenedor Principal -->
+    <main class="relative z-10 w-full max-w-lg mx-auto">
+
+        <!-- ==========================================
+             1. PORTADA DE LA CARTA (EXTERIOR - LIMPIA Y SUTIL)
+             ========================================== -->
+        <div id="envelope-screen" class="envelope-cover rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden card-transition">
+            <!-- Detalle superior sutil -->
+            <p class="uppercase tracking-[0.25em] text-rose-500 text-xs sm:text-sm font-semibold mb-4">
+                Una carta para ti
+            </p>
+
+            <!-- Texto Grande: PARA ZULEYKA -->
+            <div class="my-6 sm:my-10">
+                <span class="block text-rose-400 font-serif-elegant italic text-xl sm:text-2xl mb-1">Para</span>
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-red-500 to-pink-600 drop-shadow-sm leading-tight uppercase">
+                    ZULEYKA
+                </h1>
+            </div>
+
+            <!-- Línea divisoria sencilla -->
+            <div class="flex items-center justify-center my-6">
+                <div class="h-[1px] w-24 bg-rose-300"></div>
+            </div>
+
+            <!-- Sello interactivo para abrir -->
+            <div class="mt-8 flex flex-col items-center">
+                <button id="open-btn" onclick="openLetter()" class="wax-seal w-24 h-24 rounded-full bg-gradient-to-br from-rose-600 to-red-800 text-white flex flex-col items-center justify-center shadow-xl border-4 border-rose-300/60 cursor-pointer focus:outline-none group">
+                    <span class="text-3xl group-hover:scale-110 transition-transform">💌</span>
+                    <span class="text-[11px] font-bold uppercase tracking-widest mt-1">Abrir</span>
+                </button>
+                <p class="text-rose-500/80 text-xs sm:text-sm mt-4 font-medium">
+                    Toca el sello para abrir
+                </p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             2. INTERIOR DE LA CARTA (PREGUNTA)
+             ========================================== -->
+        <div id="letter-screen" class="hidden letter-paper rounded-3xl p-6 sm:p-10 text-center relative shadow-2xl">
+            
+            <!-- Encabezado romántico -->
+            <div class="mb-4">
+                <h2 class="font-script text-4xl sm:text-5xl text-rose-600 mt-1">
+                    Querida Zuleyka...
+                </h2>
+            </div>
+
+            <!-- Cuerpo del mensaje -->
+            <div class="bg-white/85 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-rose-100 shadow-inner my-5 relative">
+                <p id="initial-text" class="text-gray-600 text-sm sm:text-base italic mb-4 leading-relaxed relative">
+                    "Como hay sentimientos no encontrados desde el fondo de tu corazón y solo tengo una pregunta que hacerte..."
+                </p>
+                
+                <!-- La Pregunta Exacta (mismo color y sin subrayado en los nombres) -->
+                <p class="font-serif-elegant text-xl sm:text-2xl md:text-3xl font-bold text-rose-800 leading-snug">
+                    ¿Quieres ser la novia de Luis Colque o de Joab?
+                </p>
+            </div>
+
+            <!-- Mensaje sutil dinámico cuando desaparece "No" -->
+            <p id="hint-message" class="text-rose-500 text-xs sm:text-sm font-medium h-5 mb-3 transition-opacity duration-300 opacity-0">
+                ¡Ups! Esta opción no está disponible 😉
+            </p>
+
+            <!-- Botones de Respuesta (Sí / No con 3 movimientos exactos) -->
+            <div id="buttons-container" class="relative flex items-center justify-center gap-6 sm:gap-10 mt-2 min-h-[84px]">
+                <!-- Botón SÍ -->
+                <button id="btn-yes" onclick="acceptProposal()" class="relative z-20 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold text-lg sm:text-xl py-3.5 px-10 rounded-full shadow-lg hover:shadow-rose-400/50 transform hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer">
+                    SÍ 💖
+                </button>
+
+                <!-- Botón NO (1: predeterminado, 2: en medio del texto inicial, 3: detrás del SÍ mostrando solo la "o") -->
+                <button id="btn-no" onclick="handleNoClick()" class="relative z-10 bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold text-base sm:text-lg py-3.5 px-8 rounded-full shadow transition-all duration-300 cursor-pointer">
+                    No
+                </button>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             3. PANTALLA DE CELEBRACIÓN (AL DECIR SÍ)
+             ========================================== -->
+        <div id="celebration-screen" class="hidden letter-paper rounded-3xl p-8 sm:p-12 text-center relative shadow-2xl pop-in">
+            <div class="text-6xl sm:text-7xl mb-4 animate-bounce">
+                💑✨
+            </div>
+            
+            <h2 class="font-script text-4xl sm:text-6xl text-rose-600 mb-3">
+                ¡Sabía que dirías que SÍ!
+            </h2>
+            
+            <p class="font-serif-elegant text-xl sm:text-2xl text-rose-800 font-semibold mb-4">
+                ¡Qué felicidad tan grande, Zuleyka! ❤️
+            </p>
+            
+            <div class="bg-rose-50/90 rounded-2xl p-5 border border-rose-200 my-6">
+                <p class="text-gray-700 text-sm sm:text-base leading-relaxed">
+                    Espero que puedas encontrar el vacío de tu corazón y espero que sean lo que esperas...
+                </p>
+                <div class="mt-4 flex justify-center gap-2 text-2xl">
+                    <span>🌹</span><span>💖</span><span>🥂</span><span>💖</span><span>🌹</span>
+                </div>
+            </div>
+
+            <p class="text-rose-500 text-xs sm:text-sm font-medium">
+                Espero que seas feliz cada día ✨
+            </p>
+        </div>
+
+    </main>
+
+    <script>
+        let isPlaying = false;
+        let synth = null;
+        let loop = null;
+        let heartsInterval = null;
+        let noClickCount = 0;
+
+        // ==========================================
+        // GENERADOR DE CORAZONES FLOTANTES (SOLO AL ABRIR)
+        // ==========================================
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartSymbols = ['❤️', '💖', '💕', '💗', '🌸'];
+            
+            if (heartsInterval) return;
+
+            heartsInterval = setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                
+                const left = Math.random() * 100;
+                const duration = 7 + Math.random() * 6;
+                const size = 14 + Math.random() * 14;
+                
+                heart.style.left = `${left}vw`;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.fontSize = `${size}px`;
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }, 850);
+        }
+
+        // ==========================================
+        // MÚSICA ROMÁNTICA CON TONE.JS
+        // ==========================================
+        async function startRomanticMusic() {
+            try {
+                await Tone.start();
+                
+                const reverb = new Tone.Reverb({
+                    decay: 4,
+                    wet: 0.45
+                }).toDestination();
+
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: "sine" },
+                    envelope: {
+                        attack: 0.4,
+                        decay: 0.8,
+                        sustain: 0.4,
+                        release: 2.0
+                    },
+                    volume: -10
+                }).connect(reverb);
+
+                const melodyNotes = [
+                    { time: "0:0", note: ["C4", "E4", "G4"], duration: "2n" },
+                    { time: "0:2", note: "B4", duration: "4n" },
+                    { time: "0:3", note: "C5", duration: "4n" },
+                    { time: "1:0", note: ["A3", "C4", "E4"], duration: "2n" },
+                    { time: "1:2", note: "G4", duration: "4n" },
+                    { time: "1:3", note: "A4", duration: "4n" },
+                    { time: "2:0", note: ["F3", "A3", "C4"], duration: "2n" },
+                    { time: "2:2", note: "E4", duration: "4n" },
+                    { time: "2:3", note: "F4", duration: "4n" },
+                    { time: "3:0", note: ["G3", "B3", "D4"], duration: "2n" },
+                    { time: "3:2", note: "G4", duration: "2n" }
+                ];
+
+                loop = new Tone.Part((time, value) => {
+                    synth.triggerAttackRelease(value.note, value.duration, time);
+                }, melodyNotes);
+
+                loop.loop = true;
+                loop.loopEnd = "4m";
+                Tone.Transport.bpm.value = 76;
+                Tone.Transport.start();
+                loop.start(0);
+
+                isPlaying = true;
+                document.getElementById('music-toggle').classList.remove('hidden');
+                document.getElementById('music-icon').innerText = '🎵';
+            } catch (err) {
+                console.warn("Audio en espera de interacción:", err);
+            }
+        }
+
+        function toggleMusic() {
+            if (!synth) return;
+            if (isPlaying) {
+                Tone.Transport.pause();
+                isPlaying = false;
+                document.getElementById('music-icon').innerText = '🔇';
+            } else {
+                Tone.Transport.start();
+                isPlaying = true;
+                document.getElementById('music-icon').innerText = '🎵';
+            }
+        }
+
+        // ==========================================
+        // ABRIR LA CARTA
+        // ==========================================
+        function openLetter() {
+            startRomanticMusic();
+            createFloatingHearts();
+
+            const envelope = document.getElementById('envelope-screen');
+            const letter = document.getElementById('letter-screen');
+
+            envelope.style.opacity = '0';
+            envelope.style.transform = 'scale(0.9) translateY(-20px)';
+
+            setTimeout(() => {
+                envelope.classList.add('hidden');
+                letter.classList.remove('hidden');
+                letter.classList.add('pop-in');
+            }, 400);
+        }
+
+        // ==========================================
+        // MANEJO DE 3 INTENTOS DEL BOTÓN "NO"
+        // ==========================================
+        function handleNoClick() {
+            const btnNo = document.getElementById('btn-no');
+            const btnYes = document.getElementById('btn-yes');
+            const initialText = document.getElementById('initial-text');
+            const container = document.getElementById('buttons-container');
+            const hint = document.getElementById('hint-message');
+
+            noClickCount++;
+
+            if (noClickCount === 1) {
+                // 1er toque: Se mueve justo al medio del texto inicial
+                const textRect = initialText.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+
+                btnNo.style.position = 'absolute';
+                btnNo.style.zIndex = '30';
+
+                // Calculamos el desplazamiento exacto al centro del párrafo inicial
+                const targetX = (textRect.left + textRect.width / 2) - (containerRect.left + containerRect.width / 2);
+                const targetY = (textRect.top + textRect.height / 2) - (containerRect.top + containerRect.height / 2);
+
+                btnNo.style.left = '50%';
+                btnNo.style.top = '50%';
+                btnNo.style.transform = `translate(calc(-50% + ${targetX}px), calc(-50% + ${targetY}px))`;
+
+            } else if (noClickCount === 2) {
+                // 2do toque: Se esconde detrás del botón SÍ dejando notar únicamente la letra "o"
+                const yesRect = btnYes.getBoundingClientRect();
+                const containerRect = container.getBoundingClientRect();
+
+                btnNo.style.zIndex = '10'; // Detrás del botón SÍ (que tiene z-20)
+                btnNo.style.left = '50%';
+                btnNo.style.top = '50%';
+
+                // Posicionamos el botón "No" de manera que su borde derecho asome apenas ~18px fuera del borde derecho del "SÍ" (mostrando solo la "o")
+                const yesCenterOffset = (yesRect.left + yesRect.width / 2) - (containerRect.left + containerRect.width / 2);
+                const peekOffset = (yesRect.width / 2) - (btnNo.offsetWidth / 2) + 18;
+
+                btnNo.style.transform = `translate(calc(-50% + ${yesCenterOffset + peekOffset}px), -50%)`;
+
+            } else if (noClickCount >= 3) {
+                // 3er toque: Se elimina definitivamente y deja solo el SÍ centrado
+                btnNo.classList.add('disappear-anim');
+
+                setTimeout(() => {
+                    btnNo.remove();
+                    hint.classList.remove('opacity-0');
+                    hint.classList.add('opacity-100');
+                }, 400);
+            }
+        }
+
+        // ==========================================
+        // ACEPTAR PROPUESTA (BOTÓN "SÍ")
+        // ==========================================
+        function acceptProposal() {
+            const letter = document.getElementById('letter-screen');
+            const celebration = document.getElementById('celebration-screen');
+
+            if (synth && isPlaying) {
+                const now = Tone.now();
+                synth.triggerAttackRelease(["C5", "E5", "G5", "B5"], "2n", now);
+            }
+
+            letter.style.opacity = '0';
+            letter.style.transform = 'scale(0.95)';
+
+            setTimeout(() => {
+                letter.classList.add('hidden');
+                celebration.classList.remove('hidden');
+                launchConfettiBurst();
+            }, 350);
+        }
+
+        // Lluvia extra de corazones al decir que SÍ
+        function launchConfettiBurst() {
+            const container = document.getElementById('hearts-container');
+            const emojis = ['❤️', '💖', '💘', '💝', '✨', '🌹'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.animationDuration = `${4 + Math.random() * 3}s`;
+                    heart.style.fontSize = `${20 + Math.random() * 18}px`;
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 7000);
+                }, i * 70);
+            }
+        }
+    </script>
+</body>
+</html>
